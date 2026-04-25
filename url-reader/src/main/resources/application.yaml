@@ -1,0 +1,14 @@
+spring:
+  datasource:
+    # 'db' to nazwa usługi bazy danych, zdefiniowana w docker-compose
+    url: jdbc:postgresql://db:5432/url_db
+    username: user
+    password: password
+  jpa:
+    hibernate:
+      ddl-auto: update # Baza tworzy tabelę na podstawie klasy Link
+    show-sql: true
+
+# Serwis Writer na porcie 8081, a Reader na 8082 (ustawione to w Dockerze)
+server:
+  port: 8080

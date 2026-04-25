@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  # Baza danych
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: url_db
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+    ports:
+      - "5432:5432"
+
+  # Serwis do ZAPISU (Writer)
+  url-writer:
+    build: ./url-writer
+    ports:
+      - "8081:8080" # Dostępny na localhost:8081
+    depends_on:
+      - db
+
+  # Serwis do ODCZYTU (Reader)
+  url-reader:
+    build: ./url-reader
+    ports:
+      - "8082:8080" # Dostępny na localhost:8082
+    depends_on:
+      - db
